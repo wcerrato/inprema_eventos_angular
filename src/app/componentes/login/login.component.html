@@ -1,0 +1,125 @@
+<div class="login-container">
+  <h2>{{ titulo }}</h2>
+
+  <div class="top-buttons">
+    <button
+      class="tab-btn"
+      [class.active]="modo === 'login'"
+      (click)="cambiarModo('login')"
+    >
+      Ingreso
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="modo === 'registro'"
+      (click)="cambiarModo('registro')"
+    >
+      Registro
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="modo === 'recuperar'"
+      (click)="cambiarModo('recuperar')"
+    >
+      Recuperar
+    </button>
+  </div>
+
+  <form (ngSubmit)="enviarFormulario()" #formulario="ngForm">
+    <!-- MODO LOGIN -->
+    <div *ngIf="modo === 'login'">
+      <div class="input-group">
+        <label for="email">Ingrese su correo</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Correo electrónico"
+          required
+          [(ngModel)]="usuario.email"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Ingrese su contraseña</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Contraseña"
+          required
+          [(ngModel)]="usuario.password"
+        />
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-login">Ingresar</button>
+        <button type="button" class="btn-cancel" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- MODO REGISTRO -->
+    <div *ngIf="modo === 'registro'">
+      <div class="input-group">
+        <label for="nombre">Ingrese su nombre completo</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Nombre completo"
+          required
+          [(ngModel)]="usuario.nombre"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Ingrese su correo</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Correo electrónico"
+          required
+          [(ngModel)]="usuario.email"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Cree una contraseña</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Contraseña"
+          required
+          [(ngModel)]="usuario.password"
+        />
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-login">Registrar</button>
+        <button type="button" class="btn-cancel" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- MODO RECUPERAR -->
+    <div *ngIf="modo === 'recuperar'">
+      <div class="input-group">
+        <label for="email">Ingrese su correo registrado</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Correo electrónico"
+          required
+          [(ngModel)]="usuario.email"
+        />
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-login">Recuperar</button>
+        <button type="button" class="btn-cancel" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+  </form>
+</div>

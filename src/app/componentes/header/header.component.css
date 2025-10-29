@@ -1,0 +1,21 @@
+button {
+    padding:0.5rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background-color: #0b9484;
+    color: #011111;
+    cursor: pointer;
+}
+
+button:hover{
+
+    background-color:#f4f7f6;
+
+
+}
+
+
+header {
+    border-radius: 8px;
+    background-color: #0BAA98;
+}
