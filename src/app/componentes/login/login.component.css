@@ -1,11 +1,8 @@
-body {
-  font-family: "Poppins", sans-serif;
-  background-color: #f2f3f5;
+:host {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
+  background-color: #f0f4f4;
+  padding-top: 3rem;
 }
 
 .login-container {
