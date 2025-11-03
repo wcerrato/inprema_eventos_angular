@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrl: './login.component.css',
 })
 export class LoginComponent {
   modo: 'login' | 'registro' | 'recuperar' = 'login';
@@ -17,7 +17,7 @@ export class LoginComponent {
   usuario = {
     nombre: '',
     email: '',
-    password: ''
+    password: '',
   };
 
   cambiarModo(nuevoModo: 'login' | 'registro' | 'recuperar') {
@@ -29,7 +29,8 @@ export class LoginComponent {
 
   enviarFormulario() {
     console.log('Datos enviados:', this.usuario, 'Modo:', this.modo);
-    alert(`Acción ejecutada: ${this.titulo}`);
+    // Aquí podrías validar credenciales. Por ahora navegamos a crear-evento.
+    this.router.navigateByUrl('/crear-evento');
   }
 
   constructor(private router: Router) {}

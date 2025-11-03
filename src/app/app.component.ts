@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from "./componentes/header/header.component";
+import { HeaderComponent } from './componentes/header/header.component';
 // ListaEventosComponent and LoginComponent are loaded via routing, not directly imported here
 
 @Component({
@@ -8,7 +8,7 @@ import { HeaderComponent } from "./componentes/header/header.component";
   standalone: true,
   imports: [RouterOutlet, HeaderComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'Pruevas_angular';

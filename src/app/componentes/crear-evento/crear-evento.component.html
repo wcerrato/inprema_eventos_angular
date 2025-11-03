@@ -1,0 +1,115 @@
+<div class="form-container">
+  <h2>Crear Evento</h2>
+  <form
+    (ngSubmit)="crearEvento()"
+    #eventoForm="ngForm"
+    enctype="multipart/form-data"
+  >
+    <label for="nombre">Nombre del Evento:</label>
+    <input
+      type="text"
+      id="nombre"
+      name="nombre"
+      [(ngModel)]="evento.nombre"
+      placeholder="Nombre del evento"
+      required
+    />
+
+    <label for="descripcion">Descripción:</label>
+    <textarea
+      id="descripcion"
+      name="descripcion"
+      [(ngModel)]="evento.descripcion"
+      placeholder="Descripción del evento"
+      required
+    ></textarea>
+
+    <label for="departamento">Departamento:</label>
+    <input
+      type="text"
+      id="departamento"
+      name="departamento"
+      [(ngModel)]="evento.departamento"
+      placeholder="Departamento"
+      required
+    />
+
+    <label for="municipio">Municipio:</label>
+    <input
+      type="text"
+      id="municipio"
+      name="municipio"
+      [(ngModel)]="evento.municipio"
+      placeholder="Municipio"
+      required
+    />
+
+    <label for="direccion">Dirección:</label>
+    <input
+      type="text"
+      id="direccion"
+      name="direccion"
+      [(ngModel)]="evento.direccion"
+      placeholder="Dirección del evento"
+      required
+    />
+
+    <div class="fechas-horas">
+      <div>
+        <label for="fechaInicio">Fecha de Inicio:</label>
+        <input
+          type="date"
+          id="fechaInicio"
+          name="fechaInicio"
+          [(ngModel)]="evento.fechaInicio"
+          required
+        />
+      </div>
+      <div>
+        <label for="fechaFin">Fecha de Finalización:</label>
+        <input
+          type="date"
+          id="fechaFin"
+          name="fechaFin"
+          [(ngModel)]="evento.fechaFin"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="fechas-horas">
+      <div>
+        <label for="horaInicio">Hora de Inicio:</label>
+        <input
+          type="time"
+          id="horaInicio"
+          name="horaInicio"
+          [(ngModel)]="evento.horaInicio"
+          required
+        />
+      </div>
+      <div>
+        <label for="horaFin">Hora de Finalización:</label>
+        <input
+          type="time"
+          id="horaFin"
+          name="horaFin"
+          [(ngModel)]="evento.horaFin"
+          required
+        />
+      </div>
+    </div>
+
+    <label for="imagen">Imagen del Evento:</label>
+    <input
+      type="file"
+      id="imagen"
+      (change)="onFileSelected($event)"
+      accept="image/*"
+    />
+
+    <button type="submit" [disabled]="!eventoForm.form.valid">
+      Crear Evento
+    </button>
+  </form>
+</div>
